@@ -17,7 +17,7 @@ source("functions/fn_OD_region.R") # regional classification
 # Load base OpenDengue dataset and apply regional classification
 # (OD_RELEASE_DIR is set in 00_setup.R). Used here only as the country-name /
 # ISO3 lookup for standardising the ad hoc records.
-od <- readr::read_csv(file.path(OD_RELEASE_DIR, "Temporal_extract_V1_3_2026_07_29.csv")) %>%
+od <- readr::read_csv(file.path(OD_RELEASE_DIR, "Temporal_extract_V1_3_1.csv")) %>%
   filter(!adm_0_name == "PITCAIRN") %>%
   region_class()
 
@@ -926,7 +926,7 @@ meta_to_fill <- ad_f %>%
 
 # Internal OpenDengue filing database (OD_DEV_DIR, set in 00_setup.R): used to fill
 # the source metadata of ad hoc records. Not distributable; see 00_setup.R.
-od_f_path <- file.path(OD_DEV_DIR, "archive", "filingDB_allV_2026_07_29.xlsx")
+od_f_path <- file.path(OD_DEV_DIR, "archive", "filingDB_allV_V1.3.1.xlsx")
 if (!file.exists(od_f_path)) stop(
   "Internal OpenDengue filing database not found at ", od_f_path,
   ". This step only fills source metadata; its outputs (data/processed_data/ad_hoc_*.csv) ",
@@ -1020,7 +1020,7 @@ ad_f_new %>%
 
 # checking if any UUIDs have been changed since the last release
 # (previous release of the internal filing database, OD_DEV_DIR set in 00_setup.R)
-f_old <- readxl::read_xlsx(file.path(OD_DEV_DIR, "archive", "filingDB_allV_2026_07_29.xlsx")) %>%
+f_old <- readxl::read_xlsx(file.path(OD_DEV_DIR, "archive", "filingDB_allV_V1.3.1.xlsx")) %>%
   filter(released == "Y") %>%
   rename(UUID_old_v = UUID)
 

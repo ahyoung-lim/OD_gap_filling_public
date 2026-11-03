@@ -1,4 +1,13 @@
 # WHO DATA RECONCILATION --------------------------------
+# Sourced by fig1_consistency.R and fig2_region_share.R, which first build `df` from the
+# gap-filled dataset. When this script is run on its own, load the packages and read
+# the gap-filled dataset here. `df` is used only for its list of countries (ISO_A0).
+# (`df` always exists as the base function stats::df, so test for a data frame.)
+if (!is.data.frame(df)) {
+  library(tidyverse)
+  df <- read.csv(file.path(getwd(), "runs/mi_full/mi50/opendengue_gap_filled_MI.csv"))
+}
+
 # 1. various WHO reports
 who_data <- readxl::read_xlsx("data/raw_data/who_regional_summary.xlsx") %>%
   transmute(Year,

@@ -57,7 +57,7 @@ pah <- function(path) {
 
 # 1.1 Load OpenDengue temporal extract ----------------------------------------
 # OD_RELEASE_DIR is set in 00_setup.R
-od <- readr::read_csv(file.path(OD_RELEASE_DIR, "Temporal_extract_V1_3_2026_07_29.csv")) %>%
+od <- readr::read_csv(file.path(OD_RELEASE_DIR, "Temporal_extract_V1_3_1.csv")) %>%
   filter(!adm_0_name == "PITCAIRN") %>%
   filter(between(Year, min_year, max_year)) %>%
   Year_checker()

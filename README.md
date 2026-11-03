@@ -82,7 +82,7 @@ repository root; run the scripts from there.
 
 | Input | Default location | How to obtain | Read by |
 |---|---|---|---|
-| OpenDengue temporal extract (`Temporal_extract_V1_3_2026_07_29.csv`) | `data/opendengue_release/` | The OpenDengue temporal extract used in this analysis, as of 29 July 2026. Download from figshare: [FIGSHARE LINK] | `01a`, `01b` |
+| OpenDengue temporal extract (`Temporal_extract_V1_3_1.csv`) | `data/opendengue_release/` | The OpenDengue temporal extract V1.3.1 used in this analysis. Download `Temporal_extract_V1_3_1.zip` from figshare (https://doi.org/10.6084/m9.figshare.24259573.v5) and unzip it into this folder. | `01a`, `01b` |
 | OpenDengue-Dev filing database (`archive/filingDB_allV_*.xlsx`) | `data/opendengue_dev/` | Internal, not distributable. Used only by `01a` to fill source metadata of the ad hoc records and to check record identifiers against the previous release. The outputs of `01a` (`data/processed_data/ad_hoc_*.csv`) are included, so `01a` does not need to be rerun. | `01a` |
 | WHO data | `data/raw_data/` | Included in the repository | `04a` |
 | IHME GBD 2021 dengue estimates (`IHME-GBD_2021_DATA.csv`) and the compiled ad hoc surveillance data | `data/ad_hoc/` | Included in the repository | `01a`, `01c`, `03b` |

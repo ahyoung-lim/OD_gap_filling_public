@@ -2,12 +2,15 @@
 # Load packages and source functions/other scripts
 # ----------------------------------------------------------
 
+# Clean up from previous code / runs
+rm(list = ls(all = TRUE))
+
 # ----------------------------------------------------------
 # External input locations (edit the defaults or set the environment variables)
 # ----------------------------------------------------------
-# OpenDengue temporal extract used in this analysis (as of 29 July 2026):
-# download Temporal_extract_V1_3_2026_07_29.csv from figshare ([FIGSHARE LINK])
-# into this folder. Read by 01a and 01b.
+# OpenDengue temporal extract V1.3.1 used in this analysis:
+# download Temporal_extract_V1_3_1.zip from figshare (https://doi.org/10.6084/m9.figshare.24259573.v5)
+# and unzip Temporal_extract_V1_3_1.csv into this folder. Read by 01a and 01b.
 OD_RELEASE_DIR <- Sys.getenv("OD_RELEASE_DIR", "data/opendengue_release")
 # OpenDengue-Dev filing database (internal, not distributable): archive/filingDB_allV_*.xlsx.
 # Read only by 01a to fill source metadata and to check UUIDs against the previous
@@ -40,10 +43,6 @@ conflicted::conflict_prefer("year", "lubridate")
 conflicted::conflict_prefer("union", "base")
 conflicted::conflict_prefer("train", "caret")
 conflicted::conflict_prefer("between", "dplyr")
-
-
-# Clean up from previous code / runs
-rm(list = ls(all = TRUE))
 
 
 # global variables
