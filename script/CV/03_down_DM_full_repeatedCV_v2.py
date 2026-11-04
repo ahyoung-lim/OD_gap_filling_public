@@ -1,16 +1,13 @@
 """03_down_DM_full_repeatedCV_v2.py
 
-Re-run of the DM repeated 3-fold CV (DM_v3_pooled_jax_v3) with three changes
-vs the original January 2026 run:
+Repeated 3-fold CV of the DM benchmark (DM_v3_pooled_jax_v3):
 
-  (a) 4 chains x 1000 draws (was 2 x 500) for stronger MCMC diagnostics.
+  (a) 4 chains x 1000 draws.
   (b) Row-level posterior predictive output (adm_0_name, Year, month, observed
       and predicted incidence, quantiles, CRPS) for region-stratified tables.
-  (c) Full-parameter convergence diagnostics CSV (R-hat / ESS for every latent
-      variable, not just the 5 key scalars).
+  (c) Convergence diagnostics (R-hat / ESS) for every latent variable.
 
-Outputs (the January 2026 results under runs/CV/20260126/ are left untouched;
-masks are read from there):
+Outputs (masks are read from runs/CV/20260126/masks/):
   runs/CV/20260126/dm_rerun_4chains/
     down_DM_full_CV_rep01/
       pymc_metrics_monthly_fold.csv            (fold-level metrics)
@@ -65,7 +62,7 @@ PILOT_MASK_TYPE = "interp"
 PILOT_FOLD = 1
 # --------------------
 
-# Match your INLA incidence scaling
+# Match the INLA incidence scaling
 PER = 1e5
 POP_FLOOR = 1.0
 
@@ -90,13 +87,13 @@ def rep_out_dir(rep_i: int) -> str:
 # CV design
 N_FOLDS = 3
 FOLDS = list(range(1, N_FOLDS + 1))
-MASK_SEEDS = [123, 456, 789]   # mirrors your R repeated-CV driver
+MASK_SEEDS = [123, 456, 789]   # same seeds as the R repeated-CV scripts
 
-# Keep your original small-total filtering (avoids degenerate all-zero years)
+# Small-total filtering (avoids degenerate all-zero years)
 MIN_TOTAL_TRAIN = 1
 MIN_TOTAL_TEST = 1
 
-# Sampler settings — v2: 4 chains x 1000 draws (reviewer request)
+# Sampler settings: 4 chains x 1000 draws
 CHAINS = 4
 DRAWS = 1000
 TUNE = 1500
@@ -242,7 +239,7 @@ def find_masks_for_rep(rep_i: int, mask_seed: int) -> Dict[str, str]:
     if rep_rds:
         search_space = rep_rds
     else:
-        # Common case for your masks: the seed is embedded in the filename.
+        # Common case for the masks: the seed is embedded in the filename.
         seed_tag = f"seed{int(mask_seed)}"
         seed_rds = [p for p in all_rds if seed_tag in os.path.basename(p)]
         search_space = seed_rds if seed_rds else all_rds
@@ -1151,7 +1148,7 @@ def fit_score_one(
         priors=priors,
     )
 
-    # deterministic seed per job (mirrors your R pattern: base + rep + mask + fold)
+    # deterministic seed per job (same pattern as the R scripts: base + rep + mask + fold)
     seed_job = int(SEED_BASE + 10_000 * rep_i + 100 * fold + (0 if mask_type == "interp" else (1 if mask_type == "extrap_future" else 2)))
 
     with model:
