@@ -11,7 +11,8 @@
 # (nMAE, 80% coverage). nMAE uses a sequential scale (lower is better);
 # coverage uses a diverging scale centred on the nominal 0.80.
 #
-# Outputs: output/figures/sfig_metrics_by_region_{weekly,monthly,disaggregation}.png
+# Outputs: output/figures/edfig3_{weekly,monthly,disaggregation}.png and the
+#          combined figure output/figures/edfig3.png (Extended Data Fig. 3)
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -94,7 +95,7 @@ nmae_limits <- range(unlist(lapply(dfs, function(d) d$nMAE)))
 for (nm in names(tables)) {
   df <- dfs[[nm]]
   fig <- make_figure(df, nmae_limits)
-  out <- file.path(fig_dir, sprintf("sfig_metrics_by_region_%s.png", nm))
+  out <- file.path(fig_dir, sprintf("edfig3_%s.png", nm))
   ggsave(out, fig, width = 9, height = 4.8, dpi = 300, bg = "white")
   cat("Saved:", out, "\n")
 }
@@ -111,6 +112,22 @@ combined <- rows[[1]] / rows[[2]] / rows[[3]] +
   plot_layout(heights = c(1, 1, 1.22)) +
   plot_annotation(tag_levels = "a") &
   theme(plot.tag = element_text(face = "bold", size = 14))
-out <- file.path(fig_dir, "sfig_metrics_by_region.png")
+out <- file.path(fig_dir, "edfig3.png")
 ggsave(out, combined, width = 9, height = 13.5, dpi = 300, bg = "white")
 cat("Saved:", out, "\n")
+
+# ---- Source data for Extended Data Fig. 3: the value in every heatmap cell ----
+# Rows a, b and c of the combined figure (weekly, monthly, disaggregation).
+# Assembled into one workbook per figure by script/fig_source_data_xlsx.R.
+sd_dir <- file.path("output", "source_data")
+dir.create(sd_dir, recursive = TRUE, showWarnings = FALSE)
+panel_of <- c(weekly = "a", monthly = "b", disaggregation = "c")
+edfig3_sd <- bind_rows(lapply(names(dfs), function(nm) {
+  dfs[[nm]] %>% mutate(panel = panel_of[[nm]], resolution = nm, model = tables[[nm]]$model)
+})) %>%
+  transmute(panel, resolution, model,
+    task = gsub("\n", " ", as.character(task)),
+    region = as.character(region), nMAE, COV80
+  ) %>%
+  arrange(panel, task, region)
+write_csv(edfig3_sd, file.path(sd_dir, "edfig3_source_data.csv"))

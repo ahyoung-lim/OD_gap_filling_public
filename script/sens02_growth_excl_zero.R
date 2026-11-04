@@ -15,8 +15,8 @@
 # per-dataset medians), not a full 95% CI.
 #
 # Two inclusion thresholds are produced:
-#   sfig_sens02_growth_excl_zero_MI.png       countries with >= 3 years with cases — the supplementary
-#                      figure; includes recently emerging countries, whose
+#   edfig6c.png                               countries with >= 3 years with cases, Extended Data
+#                      Fig. 6c; includes recently emerging countries, whose
 #                      estimates rest on very few points and are imprecise
 #                      (state in the caption). The y-axis extends to cover them.
 #                      Label interval bounds above 1000% are shown as ">1000"
@@ -26,8 +26,8 @@
 #                      same fixed y-axis as fig3b.
 #
 # Inputs:  runs/mi_full/growth/country_growth_pooled.csv, runs/mi_full/growth/growth_pooled.csv
-# Outputs: output/figures/sensitivity/sfig_sens02_growth_excl_zero_MI.png, output/figures/sensitivity/sfig_sens02_growth_excl_zero_min6_MI.png,
-#          output/figures/sensitivity/sfig_sens02_growth_excl_zero_vs_years_since_emergence_MI.png
+# Outputs: output/figures/edfig6c.png, output/figures/sensitivity/sfig_sens02_growth_excl_zero_min6_MI.png,
+#          output/figures/edfig6a-b.png (Extended Data Fig. 6a,b)
 #          (per-country growth against years since first reported cases, two
 #          panels: 1990-2024 and since emergence; >= 6 countries as fig3b)
 # ==============================================================================
@@ -165,7 +165,8 @@ draw_since_emergence <- function(metric_name, outfile, ylim = NULL) {
       )),
       size = 4, color = "black", fontface = "bold", bg.color = "white", bg.r = 0.1,
       box.padding = 0.3, point.padding = 0.3, segment.color = "grey50",
-      segment.size = 0.3, max.overlaps = Inf
+      segment.size = 0.3, max.overlaps = Inf,
+      seed = 123 # fixed label layout, so reruns give the same figure
     ) +
     scale_color_manual(values = region_cols) +
     scale_y_continuous(breaks = seq(-50, ylim[2], by = 50), limits = ylim) +
@@ -196,7 +197,7 @@ draw_since_emergence <- function(metric_name, outfile, ylim = NULL) {
 # supplementary figure: >= 3 years with cases (recently emerging countries included)
 draw_since_emergence(
   "country_growth_since_emergence_min3_pct",
-  "output/figures/sensitivity/sfig_sens02_growth_excl_zero_MI.png"
+  "output/figures/edfig6c.png"
 )
 
 # sensitivity variant: >= 6 years with cases, same rule and y-axis as fig3b
@@ -279,6 +280,29 @@ p_yse <- ggplot(yse, aes(x = years_since, y = point)) +
   guides(colour = guide_legend(nrow = 2))
 print(p_yse)
 ggsave(
-  plot = p_yse, "output/figures/sensitivity/sfig_sens02_growth_excl_zero_vs_years_since_emergence_MI.png",
+  plot = p_yse, "output/figures/edfig6a-b.png",
   bg = "white", width = 14, height = 7, dpi = 300
 )
+
+# ---- Source data for Extended Data Fig. 6 ----
+# Panels a and b: per-country growth rate against years since first reported
+# cases (the two panels of p_yse). Panel c: per-country growth rate since first
+# reported cases for countries with at least three years with cases (the first
+# draw_since_emergence() figure). Assembled into one workbook per figure by
+# script/fig_source_data_xlsx.R.
+dir.create("output/source_data", recursive = TRUE, showWarnings = FALSE)
+edfig6_ab <- yse %>%
+  transmute(
+    panel = c("a", "b")[as.integer(version)], adm_0_name, ISO_A0, od_region,
+    years_since_first_cases = years_since, growth_pct_per_year = point, lwr, upr
+  ) %>%
+  arrange(panel, od_region, adm_0_name)
+edfig6_c <- country_pooled %>%
+  filter(metric == "country_growth_since_emergence_min3_pct") %>%
+  left_join(emergence_year, by = "adm_0_name") %>%
+  transmute(panel = "c", adm_0_name, ISO_A0, od_region, first_case_year,
+    growth_pct_per_year = point, lwr, upr
+  ) %>%
+  arrange(od_region, adm_0_name)
+write.csv(as.data.frame(edfig6_ab), "output/source_data/edfig6_source_data_a-b.csv", row.names = FALSE)
+write.csv(as.data.frame(edfig6_c), "output/source_data/edfig6_source_data_c.csv", row.names = FALSE)

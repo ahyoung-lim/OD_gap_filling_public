@@ -1,0 +1,82 @@
+panel,resolution,model,task,region,nMAE,COV80
+a,weekly,INLA,Extrapolation (backcast),All regions,0.41,0.92
+a,weekly,INLA,Extrapolation (backcast),Caribbean,0.75,0.88
+a,weekly,INLA,Extrapolation (backcast),East & Southeast Asia,0.22,0.96
+a,weekly,INLA,Extrapolation (backcast),"Europe, Middle East & North Africa",0.29,0.93
+a,weekly,INLA,Extrapolation (backcast),North & Central America,0.24,0.95
+a,weekly,INLA,Extrapolation (backcast),Pacific Islands,0.64,0.94
+a,weekly,INLA,Extrapolation (backcast),South America,0.25,0.96
+a,weekly,INLA,Extrapolation (backcast),South Asia,0.21,0.9
+a,weekly,INLA,Extrapolation (backcast),Sub-Saharan Africa,0.16,0.85
+a,weekly,INLA,Extrapolation (forecast),All regions,0.56,0.9
+a,weekly,INLA,Extrapolation (forecast),Caribbean,0.65,0.91
+a,weekly,INLA,Extrapolation (forecast),East & Southeast Asia,0.24,0.95
+a,weekly,INLA,Extrapolation (forecast),"Europe, Middle East & North Africa",0.19,0.96
+a,weekly,INLA,Extrapolation (forecast),North & Central America,0.27,0.88
+a,weekly,INLA,Extrapolation (forecast),Pacific Islands,0.67,0.91
+a,weekly,INLA,Extrapolation (forecast),South America,0.46,0.9
+a,weekly,INLA,Extrapolation (forecast),South Asia,0.3,0.83
+a,weekly,INLA,Extrapolation (forecast),Sub-Saharan Africa,0.46,0.88
+a,weekly,INLA,Interpolation,All regions,0.21,0.92
+a,weekly,INLA,Interpolation,Caribbean,0.32,0.9
+a,weekly,INLA,Interpolation,East & Southeast Asia,0.1,0.95
+a,weekly,INLA,Interpolation,"Europe, Middle East & North Africa",0.15,0.98
+a,weekly,INLA,Interpolation,North & Central America,0.14,0.93
+a,weekly,INLA,Interpolation,Pacific Islands,0.31,0.92
+a,weekly,INLA,Interpolation,South America,0.16,0.92
+a,weekly,INLA,Interpolation,South Asia,0.13,0.99
+a,weekly,INLA,Interpolation,Sub-Saharan Africa,0.13,0.95
+b,monthly,INLA,Extrapolation (backcast),All regions,0.8,0.82
+b,monthly,INLA,Extrapolation (backcast),Caribbean,0.78,0.81
+b,monthly,INLA,Extrapolation (backcast),East & Southeast Asia,0.46,0.88
+b,monthly,INLA,Extrapolation (backcast),"Europe, Middle East & North Africa",0.6,0.78
+b,monthly,INLA,Extrapolation (backcast),North & Central America,0.54,0.93
+b,monthly,INLA,Extrapolation (backcast),Pacific Islands,0.97,0.84
+b,monthly,INLA,Extrapolation (backcast),South America,0.68,0.85
+b,monthly,INLA,Extrapolation (backcast),South Asia,0.52,0.83
+b,monthly,INLA,Extrapolation (backcast),Sub-Saharan Africa,0.92,0.71
+b,monthly,INLA,Extrapolation (forecast),All regions,0.8,0.82
+b,monthly,INLA,Extrapolation (forecast),Caribbean,0.77,0.83
+b,monthly,INLA,Extrapolation (forecast),East & Southeast Asia,0.48,0.91
+b,monthly,INLA,Extrapolation (forecast),"Europe, Middle East & North Africa",0.65,0.83
+b,monthly,INLA,Extrapolation (forecast),North & Central America,0.49,0.91
+b,monthly,INLA,Extrapolation (forecast),Pacific Islands,1.01,0.83
+b,monthly,INLA,Extrapolation (forecast),South America,0.72,0.83
+b,monthly,INLA,Extrapolation (forecast),South Asia,0.49,0.75
+b,monthly,INLA,Extrapolation (forecast),Sub-Saharan Africa,0.83,0.71
+b,monthly,INLA,Interpolation,All regions,0.55,0.9
+b,monthly,INLA,Interpolation,Caribbean,0.58,0.86
+b,monthly,INLA,Interpolation,East & Southeast Asia,0.32,0.92
+b,monthly,INLA,Interpolation,"Europe, Middle East & North Africa",0.45,0.87
+b,monthly,INLA,Interpolation,North & Central America,0.36,0.96
+b,monthly,INLA,Interpolation,Pacific Islands,0.93,0.87
+b,monthly,INLA,Interpolation,South America,0.47,0.89
+b,monthly,INLA,Interpolation,South Asia,0.39,0.87
+b,monthly,INLA,Interpolation,Sub-Saharan Africa,0.54,0.72
+c,disaggregation,INLA scaled,Extrapolation (backcast),All regions,0.92,0.76
+c,disaggregation,INLA scaled,Extrapolation (backcast),Caribbean,0.67,0.75
+c,disaggregation,INLA scaled,Extrapolation (backcast),East & Southeast Asia,0.38,0.8
+c,disaggregation,INLA scaled,Extrapolation (backcast),"Europe, Middle East & North Africa",0.58,0.83
+c,disaggregation,INLA scaled,Extrapolation (backcast),North & Central America,0.39,0.83
+c,disaggregation,INLA scaled,Extrapolation (backcast),Pacific Islands,1.18,0.79
+c,disaggregation,INLA scaled,Extrapolation (backcast),South America,0.65,0.76
+c,disaggregation,INLA scaled,Extrapolation (backcast),South Asia,0.36,0.68
+c,disaggregation,INLA scaled,Extrapolation (backcast),Sub-Saharan Africa,1.21,0.56
+c,disaggregation,INLA scaled,Extrapolation (forecast),All regions,0.64,0.81
+c,disaggregation,INLA scaled,Extrapolation (forecast),Caribbean,0.85,0.84
+c,disaggregation,INLA scaled,Extrapolation (forecast),East & Southeast Asia,0.43,0.83
+c,disaggregation,INLA scaled,Extrapolation (forecast),"Europe, Middle East & North Africa",0.67,0.8
+c,disaggregation,INLA scaled,Extrapolation (forecast),North & Central America,0.46,0.91
+c,disaggregation,INLA scaled,Extrapolation (forecast),Pacific Islands,1.01,0.73
+c,disaggregation,INLA scaled,Extrapolation (forecast),South America,0.42,0.76
+c,disaggregation,INLA scaled,Extrapolation (forecast),South Asia,0.41,0.79
+c,disaggregation,INLA scaled,Extrapolation (forecast),Sub-Saharan Africa,0.62,0.79
+c,disaggregation,INLA scaled,Interpolation,All regions,0.59,0.87
+c,disaggregation,INLA scaled,Interpolation,Caribbean,0.94,0.76
+c,disaggregation,INLA scaled,Interpolation,East & Southeast Asia,0.32,0.91
+c,disaggregation,INLA scaled,Interpolation,"Europe, Middle East & North Africa",0.66,0.87
+c,disaggregation,INLA scaled,Interpolation,North & Central America,0.37,0.92
+c,disaggregation,INLA scaled,Interpolation,Pacific Islands,0.4,0.84
+c,disaggregation,INLA scaled,Interpolation,South America,0.64,0.83
+c,disaggregation,INLA scaled,Interpolation,South Asia,0.38,0.86
+c,disaggregation,INLA scaled,Interpolation,Sub-Saharan Africa,0.37,0.74

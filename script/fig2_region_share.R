@@ -272,8 +272,14 @@ ggsave(
   width = 12,
   height = 6, dpi = 300
 )
+# vector PDF of the same figure, for submission
+ggsave(
+  plot = p_v2, "output/figures/fig2.pdf",
+  width = 12,
+  height = 6, device = cairo_pdf
+)
 
-# Supp Fig 5
+# Extended Data Fig. 5
 p_v3 <- composition_data %>%
   filter(source2 != "Gap-filled estimates") %>%
   ggplot(aes(x = Year, y = percentage, fill = od_region)) +
@@ -321,7 +327,7 @@ p_v3 <- composition_data %>%
   )
 
 ggsave(
-  plot = p_v3, "output/figures/sfig5.png",
+  plot = p_v3, "output/figures/edfig5.png",
   width = 12,
   height = 6, dpi = 300
 )
@@ -334,6 +340,13 @@ fig2_sd <- composition_data %>%
   transmute(Year, od_region, cases, percentage) %>%
   arrange(Year, od_region)
 write.csv(as.data.frame(fig2_sd), "output/source_data/fig2_source_data.csv", row.names = FALSE)
+
+# Extended Data Fig. 5: regional share of the global total in the WHO-based series
+edfig5_sd <- composition_data %>%
+  filter(source2 != "Gap-filled estimates") %>%
+  transmute(source = source2, Year, od_region, cases, percentage) %>%
+  arrange(source, Year, od_region)
+write.csv(as.data.frame(edfig5_sd), "output/source_data/edfig5_source_data.csv", row.names = FALSE)
 
 
 

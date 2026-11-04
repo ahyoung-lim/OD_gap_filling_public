@@ -1,5 +1,5 @@
 # ==============================================================================
-# Supplementary figure: multiple-imputation convergence diagnostic
+# Supplementary Fig. 3: multiple-imputation convergence diagnostic
 # ==============================================================================
 # Plots the cumulative convergence written by run_pipeline_MI_full.R: as
 # imputations are pooled (1..N), the median width of the pooled 95% uncertainty
@@ -8,7 +8,7 @@
 # gap-filled cells. Flat curves before the final run indicate N is sufficient.
 #
 # Input : runs/mi_full/descriptive_summary/convergence_by_run.csv  (columns runs, draws, w_est, w_oth, ...)
-# Output: output/figures/sfig_mi_convergence.png
+# Output: output/figures/sfig3.png
 # ==============================================================================
 
 suppressMessages({library(ggplot2); library(dplyr); library(tidyr)})
@@ -38,5 +38,10 @@ p <- ggplot(long, aes(runs, width, colour = grp, linetype = grp)) +
         panel.grid.minor = element_blank(),
         plot.background = element_rect(fill = "white", colour = NA))
 
-ggsave("output/figures/sfig_mi_convergence.png", p, width = 7, height = 4.2, dpi = 300, bg = "white")
-cat("wrote output/figures/sfig_mi_convergence.png\n")
+ggsave("output/figures/sfig3.png", p, width = 7, height = 4.2, dpi = 300, bg = "white")
+cat("wrote output/figures/sfig3.png\n")
+
+# Source data for Supplementary Fig. 3: the plotted curves.
+# Assembled into one workbook per figure by script/fig_source_data_xlsx.R.
+dir.create("output/source_data", recursive = TRUE, showWarnings = FALSE)
+write.csv(d %>% select(runs, w_est, w_oth), "output/source_data/sfig3_source_data.csv", row.names = FALSE)

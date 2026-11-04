@@ -257,7 +257,7 @@ for (r in regions) {
           region_title_data$diff_pct_top
         ),
       hjust = 0, vjust = 0.5,
-      size = 5, color = "#333333", lineheight = 1.1
+      size = 5.5, color = "#333333", lineheight = 1.1
     ) +
 
     # INSIDE PANEL: Ribbon fill legend with colored boxes
@@ -277,13 +277,13 @@ for (r in regions) {
         region_title_data$diff_pct_bottom
       ),
       hjust = 0, vjust = 0.5,
-      size = 5, color = "#333333", lineheight = 1.1
+      size = 5.5, color = "#333333", lineheight = 1.1
     ) +
     theme_bw() +
     theme(
-      plot.title = element_text(size = 16, face = "bold", hjust = 0, margin = margin(b = 3)),
-      axis.text = element_text(size = 12, color = "#333333"),
-      axis.title = element_text(size = 14, color = "#333333"),
+      plot.title = element_text(size = 18, face = "bold", hjust = 0, margin = margin(b = 3)),
+      axis.text = element_text(size = 17, color = "#333333"),
+      axis.title = element_text(size = 17, color = "#333333"),
       panel.grid.major = element_line(color = "grey94", linewidth = 0.3),
       panel.grid.minor = element_blank(),
       panel.border = element_rect(color = "grey80", linewidth = 0.5),
@@ -306,7 +306,8 @@ for (r in regions) {
 
 
 
-fig1b <- wrap_plots(p_list[c(6, 7, 2, 1)]) &
+fig1b <- wrap_plots(p_list[c(6, 7, 2, 1)]) +
+  plot_layout(axis_titles = "collect") & # one shared y-axis and x-axis title for the four panels
   theme(
     legend.position = "none",
     legend.spacing.y = unit(0.25, "cm"),
@@ -319,17 +320,17 @@ ggsave(
   width = 18 * 0.8, height = 12 * 0.8, dpi = 300
 )
 
-# Supp Fig 4
-sfig4 <- wrap_plots(p_list[c(5, 3)]) +
-  plot_layout(guides = "collect") &
+# Extended Data Fig. 4
+edfig4 <- wrap_plots(p_list[c(5, 3)]) +
+  plot_layout(guides = "collect", axis_titles = "collect") &
   theme(
     legend.position = "bottom",
     legend.spacing.y = unit(0.25, "cm"),
   )
 
-print(sfig4)
+print(edfig4)
 ggsave(
-  plot = sfig4, "output/figures/sfig4.png",
+  plot = edfig4, "output/figures/edfig4.png",
   width = 15, height = 6, dpi = 300
 )
 
@@ -522,6 +523,15 @@ ggsave("output/figures/fig1a.png", p_global_new,
   width = 12, height = 8, dpi = 300, bg = "white"
 )
 
+# ---- Fig. 1 as printed: panel a (global) above panel b (WHO regions) ----
+# Vector PDF for submission plus a PNG preview; the sizes are those of the two
+# ggsave() calls above.
+source("functions/fn_assemble_panels.R")
+assemble_panels(p_global_new, fig1b,
+  w_top = 12, h_top = 8, w_bot = 18 * 0.8, h_bot = 12 * 0.8,
+  file_stem = "output/figures/fig1"
+)
+
 # ---- Source data for Fig. 1: the values drawn in each panel ----
 # Cumulative reported cases (in cases; the figure shows them in millions) for the
 # three series of every panel. Panels b-e follow the order of the regional grid
@@ -538,6 +548,15 @@ fig1_be <- comparison_df %>%
   select(panel, who_region, all_of(sd_cols)) %>%
   arrange(panel, Year)
 write.csv(as.data.frame(fig1_be), "output/source_data/fig1_source_data_b-e.csv", row.names = FALSE)
+# Extended Data Fig. 4: the same series for the two WHO regions shown there
+ed4_regions <- regions[c(5, 3)]
+edfig4_sd <- comparison_df %>%
+  ungroup() %>%
+  filter(who_region %in% ed4_regions) %>%
+  mutate(panel = letters[1:2][match(who_region, ed4_regions)]) %>%
+  select(panel, who_region, all_of(sd_cols)) %>%
+  arrange(panel, Year)
+write.csv(as.data.frame(edfig4_sd), "output/source_data/edfig4_source_data.csv", row.names = FALSE)
 
 
 

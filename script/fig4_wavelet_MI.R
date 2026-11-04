@@ -172,6 +172,10 @@ print(fig4)
 ggsave("output/figures/fig4_MI.png", fig4,
   width = 12, height = 12, bg = "white", dpi = 300
 )
+# vector PDF of the same figure, for submission
+ggsave("output/figures/fig4.pdf", fig4,
+  width = 12, height = 12, bg = "white", device = cairo_pdf
+)
 
 # ---- Source data for Fig. 4: pooled trend estimates (a, b) and hemisphere pairing (c) ----
 # Assembled into one workbook per figure by script/fig_source_data_xlsx.R.

@@ -1,12 +1,12 @@
 # ==============================================================================
-# SUPP FIG (manuscript Supplementary Figure 2) — temporal
+# Extended Data Fig. 2: temporal
 # trends in sub-annual dengue data availability by region, 1990-2024
 # ==============================================================================
 # Input: runs/mi_full/mi50/opendengue_gap_filled_MI.csv, with the provenance flags
 # imputed_weekly / imputed_monthly / disaggregated_yearly. A month counts as
 # observed sub-annual data when none of the provenance flags is set and the
 # country-year has cases.
-# Output: output/figures/sfig2.png
+# Output: output/figures/edfig2.png
 # ==============================================================================
 
 library(tidyverse)
@@ -163,6 +163,19 @@ final <- ggdraw(combined) +
 print(final)
 ggsave(
   plot = final,
-  "output/figures/sfig2.png", width = 15, height = 9, bg = "white",
+  "output/figures/edfig2.png", width = 15, height = 9, bg = "white",
   units = "in", dpi = 300
 )
+
+# ---- Source data for Extended Data Fig. 2: share of country-months with complete sub-annual data ----
+# One row per region and year: the yearly share (grey points and line) and its
+# 5-year moving average (coloured line). Assembled into one workbook per figure
+# by script/fig_source_data_xlsx.R.
+dir.create("output/source_data", recursive = TRUE, showWarnings = FALSE)
+edfig2_sd <- region_year_summary %>%
+  transmute(od_region, Year,
+    n_country_months = n_countries, n_with_subannual,
+    pct_subannual, pct_smooth
+  ) %>%
+  arrange(od_region, Year)
+write.csv(as.data.frame(edfig2_sd), "output/source_data/edfig2_source_data.csv", row.names = FALSE)

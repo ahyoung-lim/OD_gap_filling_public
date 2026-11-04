@@ -71,13 +71,13 @@ today <- gsub("-", "_", Sys.Date())
 #     |
 #   04a 04b 04c 04d  downstream analyses ... (output/tables/)
 #     |
-#   fig*.R / sfig*.R  figures .......... (output/figures/)
+#   fig*.R / edfig*.R / sfig*.R  figures ... (output/figures/)
 #
 #   Off the main line:
 #     01e          gap characteristics of the processed data (descriptive only)
 #     02a -> 02b   what the ad hoc data adds: 02a reruns 01b with and without the
 #                  ad hoc records, 02b compares the two outputs. Not an input of
-#                  03b, but sfig_sankey_table.R reads the no-ad-hoc file 02a writes
+#                  03b, but edfig1_sankey_table.R reads the no-ad-hoc file 02a writes
 #                  (Best_T_data_V1_3_excl_ad_hoc.csv).
 #     sens01-03    sensitivity analyses
 #     CV/          cross-validation
@@ -95,7 +95,7 @@ today <- gsub("-", "_", Sys.Date())
 #   script/01e_gap_assessment.R             gap characteristics
 #   (script/03a_run_prep_production.R runs 01b -> 01c -> 01d in one go)
 #
-# STEP 2: AD HOC DATA IMPACT (not an input of STEP 3; used by sfig_sankey_table.R)
+# STEP 2: AD HOC DATA IMPACT (not an input of STEP 3; used by edfig1_sankey_table.R)
 #   script/02a_run_ad_hoc_impact.R          runs 01b with / without ad hoc, then 02b
 #   script/02b_ad_hoc_impact.R              comparison
 #
@@ -109,7 +109,7 @@ today <- gsub("-", "_", Sys.Date())
 #   script/04c_mi_wavelet_trends.R          wavelet power / synchrony trends, MI-pooled
 #
 # SENSITIVITY ANALYSES:  script/sens01*, sens02*, sens03*
-# FIGURES:               script/fig*.R, script/sfig*.R
+# FIGURES:               script/fig*.R, script/edfig*.R, script/sfig*.R
 # CROSS-VALIDATION:      script/CV/
 #
 # ----------------------------------------------------------

@@ -52,12 +52,12 @@ Annual totals with intervals are in `runs/mi_full/descriptive_summary/`:
 │   ├── 04a_consistency_analysis.R          # Consistency checks vs WHO data sources
 │   ├── 04b_mi_growth_pool.R                # Growth rates, pooled across imputations
 │   ├── 04c_mi_wavelet_trends.R             # Wavelet power and synchrony trends, pooled across imputations
-│   ├── 04d_mi_wavelet_power_by_emergence_group.R  # Wavelet power trends by when dengue became established (Supp Fig 10)
+│   ├── 04d_mi_wavelet_power_by_emergence_group.R  # Wavelet power trends by when dengue became established (Extended Data Fig. 7)
 │   ├── sens01a_scaling_sensitivity_prep.R  # Sensitivity 1: sub-annual scaling cutoffs (inputs)
 │   ├── sens01b_scaling_sensitivity.R       # Sensitivity 1: comparison across cutoffs
 │   ├── sens02_growth_excl_zero.R           # Sensitivity 2: growth excluding pre-emergence / assumed-zero years (figure)
 │   ├── sens03_mi_wavelet_excl_disaggregation.R  # Sensitivity 3: wavelet trends excluding disaggregated months
-│   ├── fig1–fig4, sfig*.R                  # Figure scripts
+│   ├── fig1–fig4, edfig*.R, sfig*.R      # Figure scripts
 │   ├── fig_source_data_xlsx.R              # Source data workbooks for the main-text figures
 │   └── CV/                                 # Cross-validation scripts (R + Python)
 ├── functions/                              # Reusable helper functions
@@ -86,7 +86,7 @@ The numbered scripts are designed to be run sequentially:
 3. **`03b`–`03c`**: Gap filling with multiple imputation (weekly → monthly → downscale → posterior draws, 50 runs) and the released dataset
 4. **`04a`–`04d`**: Downstream analyses (WHO consistency, growth rates, wavelets)
 5. **`sens01`–`sens03`**: Sensitivity analyses
-6. **`fig*` / `sfig*`**: Generate manuscript figures
+6. **`fig*` / `edfig*` / `sfig*`**: Generate manuscript figures
 7. **`fig_source_data_xlsx.R`**: Collect the panel CSVs written by the Fig. 1–4 scripts into one workbook per figure
 8. **`CV/`**: Cross-validation evaluation (independent of main pipeline)
 

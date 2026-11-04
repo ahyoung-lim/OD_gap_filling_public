@@ -1,6 +1,6 @@
 # ==============================================================================
 # MI WAVELET POWER — trends by when dengue became established, and the
-# low-season incidence behind them (supplementary figure)
+# low-season incidence behind them (Extended Data Fig. 7)
 # ==============================================================================
 # The pooled power trend of script 04c mixes two kinds of country: those with
 # transmission already established at the start of the series, and those where
@@ -45,9 +45,9 @@
 #   Rscript script/04d_mi_wavelet_power_by_emergence_group.R
 #
 # Outputs:
-#   output/figures/sfig10.png
-#   output/tables/sfig10_power_by_emergence_group.csv       slopes behind the figure text
-#   output/tables/sfig10_low_season_by_emergence_group.csv  PART 4
+#   output/figures/edfig7.png
+#   output/tables/edfig7_power_by_emergence_group.csv       slopes behind the figure text
+#   output/tables/edfig7_low_season_by_emergence_group.csv  PART 4
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -153,15 +153,30 @@ draw_figure <- function(series, slopes, outfile, min_countries = 5) {
       theme_classic(base_size = 12)
   }
   g <- panel("Annual", "a") / panel("Multiannual", "b") + plot_layout(guides = "collect") & theme(legend.position = "top")
-  ggsave(outfile, g, width = 8.5, height = 9, dpi = 200)
+  ggsave(outfile, g, width = 8.5, height = 9, dpi = 300)
 }
 
 set.seed(123)
 yearly_full <- lapply(per, `[[`, "yearly")
 slopes_full <- group_slopes(yearly_full, "full")
-draw_figure(yearly_series(yearly_full), slopes_full, file.path(FIG_DIR, "sfig10.png"))
+series_full <- yearly_series(yearly_full)
+draw_figure(series_full, slopes_full, file.path(FIG_DIR, "edfig7.png"))
 slopes_all <- slopes_full
-write.csv(slopes_all, file.path(TAB_DIR, "sfig10_power_by_emergence_group.csv"), row.names = FALSE)
+write.csv(slopes_all, file.path(TAB_DIR, "edfig7_power_by_emergence_group.csv"), row.names = FALSE)
+
+# Source data for Extended Data Fig. 7: the plotted series (years with at least
+# 5 countries, as drawn) and the fitted trends behind the panel text.
+# Assembled into one workbook per figure by script/fig_source_data_xlsx.R.
+dir.create("output/source_data", recursive = TRUE, showWarnings = FALSE)
+write.csv(
+  series_full %>%
+    filter(n_countries >= 5) %>%
+    transmute(Cycle, group, year, n_countries, power, lo, hi) %>%
+    arrange(Cycle, group, year) %>%
+    as.data.frame(),
+  "output/source_data/edfig7_source_data_series.csv", row.names = FALSE
+)
+write.csv(slopes_all, "output/source_data/edfig7_source_data_trends.csv", row.names = FALSE)
 
 # ==============================================================================
 # PART 4 — low-season and peak-season incidence
@@ -236,7 +251,7 @@ low_season <- by_decade %>% left_join(reported, by = c("Group", "Decade"))
 write.csv(bind_rows(
   season_trend %>% mutate(Table = "trend", .before = 1),
   low_season %>% mutate(Table = "by_decade", .before = 1) %>% mutate(Group = as.character(Group), Decade = as.character(Decade))
-), file.path(TAB_DIR, "sfig10_low_season_by_emergence_group.csv"), row.names = FALSE)
+), file.path(TAB_DIR, "edfig7_low_season_by_emergence_group.csv"), row.names = FALSE)
 
 # ==============================================================================
 # print
@@ -266,5 +281,5 @@ low_season %>%
             Reported_only = sprintf("%.0f%% of %d country-years (%d countries)", pct_years_with_zero_month_reported, n_country_years, n_countries)) %>%
   as.data.frame() %>% print(row.names = FALSE)
 
-cat("\nwrote:", file.path(FIG_DIR, "sfig10.png"),
-    "\n      ", file.path(TAB_DIR, "sfig10_{power,low_season}_by_emergence_group.csv"), "\n")
+cat("\nwrote:", file.path(FIG_DIR, "edfig7.png"),
+    "\n      ", file.path(TAB_DIR, "edfig7_{power,low_season}_by_emergence_group.csv"), "\n")

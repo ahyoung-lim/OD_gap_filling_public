@@ -1,0 +1,22 @@
+{
+  "title": "Data and code for \"Rapid global growth and intensification of dengue since 1990\"",
+  "description": "Data and code for the manuscript \"Rapid global growth and intensification of dengue since 1990\". The gap-filled monthly national dengue cases are in runs/mi_full/mi50/opendengue_gap_filled_MI.csv (see README). Input data: OpenDengue temporal extract V1.3.1 (https://doi.org/10.6084/m9.figshare.24259573.v5). See README for download instructions and the run order.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Lim, Ahyoung", "affiliation": "London School of Hygiene & Tropical Medicine", "orcid": "0000-0003-4445-5034"},
+    {"name": "Joshi, Kishen", "orcid": "0009-0004-4878-6265"},
+    {"name": "Lakshminarayanan, Preethi"},
+    {"name": "Susong, Katie Milligan", "orcid": "0000-0002-5040-5271"},
+    {"name": "Clarke, Joseph"},
+    {"name": "Poongavanan, Jenicca", "orcid": "0000-0002-8730-1046"},
+    {"name": "Quandelacy, Talia", "affiliation": "Colorado School of Public Health", "orcid": "0000-0002-4059-577X"},
+    {"name": "Cousin, Ewerton", "affiliation": "Institute for Health Metrics and Evaluation", "orcid": "0000-0003-3455-8865"},
+    {"name": "Tegally, Houriiyah", "orcid": "0000-0002-7102-8540"},
+    {"name": "Lim, Jue Tao", "orcid": "0000-0002-2245-0331"},
+    {"name": "Mosser, Jonathan", "affiliation": "University of Washington", "orcid": "0000-0001-9093-3186"},
+    {"name": "Johansson, Michael", "orcid": "0000-0002-5090-7722"},
+    {"name": "Hay, Simon", "affiliation": "Institute for Health Metrics and Evaluation", "orcid": "0000-0002-0611-7272"},
+    {"name": "Brady, Oliver", "affiliation": "London School of Hygiene & Tropical Medicine", "orcid": "0000-0002-3235-2129"}
+  ]
+}

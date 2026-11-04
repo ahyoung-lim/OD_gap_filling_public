@@ -119,12 +119,12 @@ p <- ggplot(cty, aes(x = od_region, y = point)) +
   ) +
   scale_color_manual(values = region_cols) +
   scale_y_continuous(breaks = seq(-50, 100, by = 50), limits = c(-60, 100)) +
-  scale_x_discrete(labels = function(x) gsub(" & ", "\n& ", x)) +
+  scale_x_discrete(labels = function(x) gsub("Sub-Saharan ", "Sub-Saharan\n", gsub(" & ", "\n& ", x))) +
   theme_minimal() +
   theme(
     panel.grid.major.x = element_blank(),
     panel.grid.minor = element_blank(),
-    axis.text.x = element_text(size = 12),
+    axis.text.x = element_text(size = 15),
     axis.text.y = element_text(size = 15),
     axis.title.x = element_text(size = 18, face = "bold", vjust = 0),
     axis.title.y = element_text(size = 18, face = "plain", vjust = 2),
