@@ -134,7 +134,7 @@ build_gap_mask_yearwise_interpolation <- function(
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Year-wise EXTRAPOLATION: take boundary full years (Jan–Dec) as tests.
-# Rolling across folds from the edge inward; keeps your "rolling" attrs.
+# Rolling across folds from the edge inward; keeps the "rolling" attrs.
 # ─────────────────────────────────────────────────────────────────────────────
 build_extrapolation_mask_yearwise <- function(
     data,
@@ -263,7 +263,7 @@ build_extrapolation_mask_yearwise <- function(
   out <- out %>%
     dplyr::mutate(!!ysym := factor(!!ysym, levels = sort(unique(!!ysym))))
 
-  # Attributes: your cv_split_extrapolation_rolling() will pick these up
+  # Attributes read by cv_split_extrapolation_rolling()
   attr(out, "cv_kind") <- "rolling"
   attr(out, "direction") <- direction
   attr(out, "min_interior") <- min_interior_years * 12L # months

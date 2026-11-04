@@ -251,7 +251,7 @@ run_job_gam_pp_cached <- function(model, mask_type, fold,
     if (length(yr_cols) > 0) {
       mean_abs_year_term_unseen <- mean(abs(as.matrix(tm[unseen_rows, yr_cols, drop = FALSE])), na.rm = TRUE)
     }
-    # If this is huge, your “default 0” assumption isn’t holding.
+    # If this is large, the "default 0" assumption does not hold.
     if (!is.finite(mean_abs_year_term_unseen)) {
       warning("Unseen-year term contribution is not finite; check factor handling.")
     }

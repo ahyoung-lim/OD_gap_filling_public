@@ -7,7 +7,7 @@
 # of the dots, so the figure is self-consistent. The MI-pooled regional median
 # (growth_pooled.csv, region_growth_pct: the median computed within each imputed
 # dataset, then pooled) is a different summary read here ONLY for the console
-# cross-check — it is not drawn in the figure and not a manuscript-cited number.
+# cross-check. It is not drawn in the figure and not reported in the paper.
 # Its interval covers the between-imputation spread only (percentile of the 50
 # per-dataset medians), so it is not a full 95% CI.
 # The median segments' x-positions are taken from the display-order factor
@@ -53,8 +53,8 @@ cty %>%
 print(as.data.frame(cty), row.names = FALSE)
 
 # drawn lines = median of the plotted points; the MI-pooled regional medians
-# (growth_pooled.csv) are read ONLY for the console cross-check below — they are
-# not plotted and not cited in the manuscript
+# (growth_pooled.csv) are read ONLY for the console cross-check below. They are
+# not plotted and not reported in the paper
 region_medians <- cty %>%
   group_by(od_region) %>%
   summarise(median_rate = median(point), n = dplyr::n(), .groups = "drop") %>%

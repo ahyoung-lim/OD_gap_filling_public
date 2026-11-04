@@ -202,7 +202,7 @@ cat("wrote output/tables/sensitivity/sens01_scaling_sensitivity_summary.csv\n")
 # (b) LADDER — distance from one reference cutoff to every other. Set REF to 0
 #     for "how far would this cutoff move the current release" (sensitivity), or
 #     to 100 for "how much does adding data move us from a model-only
-#     reconstruction" (the framing used in the reviewer response).
+#     reconstruction".
 #
 # REF <- 100
 # ladder <- lapply(setdiff(c(0, 25, 50, 75, 90, 100), REF), function(T) {

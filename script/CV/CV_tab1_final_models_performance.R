@@ -198,12 +198,12 @@ sanity_check_obs_vs_metrics_imputation <- function(obs_df, run_dir, resolution) 
 
   if (n_mismatch == 0) {
     cat(sprintf(
-      "  ✓ Sanity check PASSED (%s): n_obs from predictions == n_test from metrics for all %d fold×rep combos\n",
+      "  Sanity check PASSED (%s): n_obs from predictions == n_test from metrics for all %d fold×rep combos\n",
       resolution, nrow(check)
     ))
   } else {
     cat(sprintf(
-      "  ⚠ Sanity check WARNING (%s): %d / %d fold×rep combos have MISMATCHED n_test:\n",
+      "  Sanity check WARNING (%s): %d / %d fold×rep combos have MISMATCHED n_test:\n",
       resolution, n_mismatch, nrow(check)
     ))
     print(check %>% filter(!match | is.na(match)))
@@ -423,12 +423,12 @@ sanity_check_obs_vs_metrics_disaggregation <- function(obs_df, run_dir) {
 
   if (n_mismatch == 0) {
     cat(sprintf(
-      "  ✓ Sanity check PASSED (disaggregation): n_obs from dm_eval_rowids == n_test from DM metrics for all %d fold×rep combos\n",
+      "  Sanity check PASSED (disaggregation): n_obs from dm_eval_rowids == n_test from DM metrics for all %d fold×rep combos\n",
       nrow(check)
     ))
   } else {
     cat(sprintf(
-      "  ⚠ Sanity check WARNING (disaggregation): %d / %d fold×rep combos have MISMATCHED n_test:\n",
+      "  Sanity check WARNING (disaggregation): %d / %d fold×rep combos have MISMATCHED n_test:\n",
       n_mismatch, nrow(check)
     ))
     print(check %>% filter(!match | is.na(match)))

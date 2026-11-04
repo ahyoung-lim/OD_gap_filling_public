@@ -28,7 +28,7 @@
 #   period_growth_pct   Rubin's rules (within+between) + percentile (btwn)    50
 #   region_growth_pct   percentile only — the estimand is a MEDIAN of per-    50
 #                       country rates, which has no clean per-dataset SE.
-#                       NOT a manuscript-cited number: the fig3b/supp-fig
+#                       Not reported in the paper: the fig3b/supp-fig
 #                       median lines are recomputed from the plotted pooled
 #                       dots, and this row is only their console cross-check.
 #                       Its interval is the between-imputation spread only

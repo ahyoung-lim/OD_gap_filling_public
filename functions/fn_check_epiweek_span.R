@@ -30,13 +30,13 @@ check_epiweek_span <- function(data, env = .GlobalEnv) {
   if (nrow(mismatches) > 0) {
     assign("mismatches", mismatches, envir = env)
     message(sprintf(
-      "⚠️  %d record(s) record(s) span two different epiweeks. Inspect the 'mismatches' object for details.",
+      "%d record(s) span two different epiweeks. Inspect the 'mismatches' object for details.",
       nrow(mismatches)
     ))
     return(data)
   } else {
     if (exists("mismatches", envir = env)) rm("mismatches", envir = env)
-    message("✓ All records fall within a single epi‑week.")
+    message("All records fall within a single epi‑week.")
   }
 
   invisible(mismatches)

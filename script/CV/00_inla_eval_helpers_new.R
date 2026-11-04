@@ -13,7 +13,7 @@
 # Assumes:
 #   - data has dengue_total, pop_est; and (for rebasing) annual_total
 #   - INLA fit/meta saved under out_dir/inla_fits
-#   - get_fold_split() exists in your pipeline (mask -> train/test indices)
+#   - get_fold_split() exists in the pipeline (mask -> train/test indices)
 # ==========================================================================
 
 # ---- basic numeric helpers ----
@@ -60,7 +60,7 @@ read_mask_obj <- function(x) {
   if (is.character(x) && length(x) == 1L) readRDS(x) else x
 }
 
-# Read cached artifacts from disk (if you write them)
+# Read cached artifacts from disk (if written)
 read_inla_artifacts <- function(out_dir = "runs") {
   pts <- list.files(file.path(out_dir, "inla_point"), pattern = "\\.csv$", full.names = TRUE)
   prs <- list.files(file.path(out_dir, "inla_prob"), pattern = "\\.csv$", full.names = TRUE)

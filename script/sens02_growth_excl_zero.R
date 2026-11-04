@@ -10,7 +10,7 @@
 # datasets (country_growth_pooled.csv). BLACK LINES: the median of the plotted
 # estimates per region (a visual summary of the dots). The MI-pooled regional
 # medians (growth_pooled.csv) are read ONLY for the console cross-check where
-# available — they are not plotted and not manuscript-cited numbers, and their
+# available. They are not plotted and not reported in the paper, and their
 # interval covers the between-imputation spread only (percentile of the 50
 # per-dataset medians), not a full 95% CI.
 #

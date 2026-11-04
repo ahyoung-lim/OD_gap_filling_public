@@ -83,7 +83,7 @@ find_inla_mask_dir <- function(base_dir, rep_i) {
 for (rep_i in reps) {
   seed <- mask_seeds[rep_i]
   rep_tag <- sprintf("rep%02d", rep_i)
-  out_dir_rep <- file.path(base_dir, sprintf("gam_full_CV_weekly_%s", rep_tag)) # <- your requested naming
+  out_dir_rep <- file.path(base_dir, sprintf("gam_full_CV_weekly_%s", rep_tag))
   dir.create(out_dir_rep, recursive = TRUE, showWarnings = FALSE)
 
   inla_mask_dir_rep <- find_inla_mask_dir(base_dir, rep_i)
@@ -102,7 +102,7 @@ for (rep_i in reps) {
     )
   }
 
-  # Pass file paths; run_job_gam_pp_cached MUST read them via read_mask_obj (see fix above)
+  # Pass file paths; run_job_gam_pp_cached MUST read them via read_mask_obj
   masks <- mask_files
 
   cat("\n====================\n")

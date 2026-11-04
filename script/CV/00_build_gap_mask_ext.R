@@ -2,7 +2,7 @@
 # Rolling-origin cross-validation mask (with optional boundary-only pruning)
 #
 # WHAT IT PRODUCES
-#   A data.frame equal to your input but with one extra column:
+#   A data.frame equal to the input but with one extra column:
 #     - fold : integer or NA. When not NA, the row is part of the TEST set
 #              for that fold. (Training rows are chosen later by the split helper.)
 #

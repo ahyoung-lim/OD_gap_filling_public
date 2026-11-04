@@ -221,7 +221,7 @@ get_fold_split <- function(mask, fold_id, train_policy = c("inclusive", "exclusi
   kind <- attr(mask, "cv_kind", exact = TRUE)
 
   if (identical(kind, "rolling")) {
-    # Use the leak-proof rolling helper you already have
+    # Use the leak-proof rolling helper
     return(cv_split_extrapolation_rolling(mask, fold_id = fold_id, train_policy = train_policy))
   }
 
@@ -492,7 +492,7 @@ library(digest)
 
 # Add rich metadata to a mask (kept in attributes)
 stamp_mask <- function(mask, data, name,
-                       model = c("dm", "inla", "gam", "pilot"), # NEW
+                       model = c("dm", "inla", "gam", "pilot"),
                        country_col = "adm_0_name", time_col = "time_seq",
                        params = list(), seed = NA_integer_) {
   model <- tolower(model[1])
@@ -506,7 +506,7 @@ stamp_mask <- function(mask, data, name,
   data_hash <- digest(sig_df, algo = "xxhash64")
 
   attr(mask, "mask_name") <- name
-  attr(mask, "model") <- model # NEW
+  attr(mask, "model") <- model
   attr(mask, "data_id") <- params$data_id %||% "monthly_full"
   attr(mask, "data_hash") <- data_hash
   attr(mask, "country_col") <- country_col
@@ -515,7 +515,7 @@ stamp_mask <- function(mask, data, name,
   attr(mask, "created_utc") <- format(Sys.time(), tz = "UTC")
   attr(mask, "seed") <- seed
 
-  # store any builder params you care about
+  # store the builder params
   for (nm in names(params)) attr(mask, nm) <- params[[nm]]
   mask
 }
@@ -523,7 +523,7 @@ stamp_mask <- function(mask, data, name,
 # Generate a stable filename from attributes
 mask_filename <- function(mask, prefix = "mask") {
   nm <- attr(mask, "mask_name") %||% "unnamed"
-  mdl <- attr(mask, "model") %||% "generic" # NEW
+  mdl <- attr(mask, "model") %||% "generic"
   kind <- attr(mask, "cv_kind") %||% "balanced"
   dirn <- attr(mask, "direction") %||% NA
   nf <- attr(mask, "n_folds") %||% NA

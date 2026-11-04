@@ -27,10 +27,7 @@
 #         2.5-97.5% across datasets), the pooled log-linear fit (dashed) and
 #         its slope, 95% CI and p value as text in the group's colour in the
 #         lower right of each panel. One panel per cycle, each with its own axes. Drawn for the transform of the
-#         full 1990-2024 series (04c cache) and, when the cache of the
-#         start-at-emergence computation is present (START_CACHE), for the
-#         transform started at each country's first year with more than 20
-#         cases.
+#         full 1990-2024 series (04c cache).
 # PART 4  low-season and peak-season incidence. Wavelet power is computed from
 #         log(cases + 1), so it measures the ratio between the high and the low
 #         season, not their difference. For every country-year of each imputed
@@ -49,7 +46,6 @@
 #
 # Outputs:
 #   output/figures/sfig10.png
-#   output/figures/sfig10_start_gt20.png  (if START_CACHE exists)
 #   output/tables/sfig10_power_by_emergence_group.csv       slopes behind the figure text
 #   output/tables/sfig10_low_season_by_emergence_group.csv  PART 4
 # ==============================================================================
@@ -62,7 +58,6 @@ suppressPackageStartupMessages({
 source("functions/fn_wavelet_mi.R")
 
 WAVE_DIR    <- "runs/mi_full/wavelet/wavelet_coef"
-START_CACHE <- "script/arx/rebuttal/wavelet/mi_full_outputs/wavelet_power_emergence"
 RUN_DIR     <- "runs/mi_full/mi50/disaggregation"
 RELEASE_CSV <- "runs/mi_full/mi50/opendengue_gap_filled_MI.csv"
 STAGE_CSV   <- "runs/mi_full/mi50/disaggregation/run_01_downscale.csv"
@@ -166,16 +161,6 @@ yearly_full <- lapply(per, `[[`, "yearly")
 slopes_full <- group_slopes(yearly_full, "full")
 draw_figure(yearly_series(yearly_full), slopes_full, file.path(FIG_DIR, "sfig10.png"))
 slopes_all <- slopes_full
-
-start_files <- list.files(START_CACHE, pattern = "^ds_[0-9]+[.]rds$", full.names = TRUE)
-if (length(start_files) == M) {
-  yearly_start <- lapply(start_files, function(f) readRDS(f)$yearly$start_gt20)
-  slopes_start <- group_slopes(yearly_start, "start_gt20")
-  draw_figure(yearly_series(yearly_start), slopes_start, file.path(FIG_DIR, "sfig10_start_gt20.png"))
-  slopes_all <- bind_rows(slopes_full, slopes_start)
-} else {
-  message("start-at-emergence cache not found or incomplete; second figure skipped: ", START_CACHE)
-}
 write.csv(slopes_all, file.path(TAB_DIR, "sfig10_power_by_emergence_group.csv"), row.names = FALSE)
 
 # ==============================================================================
@@ -281,5 +266,5 @@ low_season %>%
             Reported_only = sprintf("%.0f%% of %d country-years (%d countries)", pct_years_with_zero_month_reported, n_country_years, n_countries)) %>%
   as.data.frame() %>% print(row.names = FALSE)
 
-cat("\nwrote:", file.path(FIG_DIR, "sfig10{,_start_gt20}.png"),
+cat("\nwrote:", file.path(FIG_DIR, "sfig10.png"),
     "\n      ", file.path(TAB_DIR, "sfig10_{power,low_season}_by_emergence_group.csv"), "\n")

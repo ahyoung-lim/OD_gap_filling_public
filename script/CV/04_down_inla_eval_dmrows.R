@@ -218,9 +218,9 @@ if (file.exists(dm_metrics_path)) {
   n_mismatch <- n_total - n_match
 
   if (n_mismatch == 0) {
-    cat(sprintf("✓ All %d fold-level n_test values match between INLA dm_index and DM!\n\n", n_total))
+    cat(sprintf("All %d fold-level n_test values match between INLA dm_index and DM!\n\n", n_total))
   } else {
-    cat(sprintf("⚠ WARNING: %d/%d fold-level n_test values MISMATCH!\n", n_mismatch, n_total))
+    cat(sprintf("WARNING: %d/%d fold-level n_test values MISMATCH!\n", n_mismatch, n_total))
     cat("Mismatches:\n")
     print(check %>% filter(!match | is.na(match)))
     cat("\nProceeding anyway, but metrics may not be comparable.\n\n")
@@ -230,7 +230,7 @@ if (file.exists(dm_metrics_path)) {
   # write_csv(check, file.path(BASE_DIR, "inla_dm_ntest_alignment_check.csv"))
   cat(sprintf("Saved: %s\n\n", file.path(BASE_DIR, "inla_dm_ntest_alignment_check.csv")))
 } else {
-  cat(sprintf("\n⚠ DM metrics file not found: %s\n", dm_metrics_path))
+  cat(sprintf("\nDM metrics file not found: %s\n", dm_metrics_path))
   cat("Skipping n_test alignment check (will proceed with metrics calculation).\n\n")
 }
 

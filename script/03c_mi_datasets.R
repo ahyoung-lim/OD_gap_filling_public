@@ -22,8 +22,6 @@
 #      uncertainty but ARE part of the time series, giving the full 60,060-cell
 #      coverage that matches the released gap-filled dataset.
 #
-# It does NOT modify any existing script.
-#
 # Usage:
 #   source("script/03c_mi_datasets.R")
 #   mi   <- mi_load()                         # load runs + build/attach metadata

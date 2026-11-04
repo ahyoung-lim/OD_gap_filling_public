@@ -46,7 +46,7 @@ crps_seed_base <- 123
 formulas <- list(inla_h_shared = inla_m_hier_shared_formula)
 
 # ----------------------------
-# Threading (as you already do)
+# Threading
 # ----------------------------
 Sys.setenv(OPENBLAS_NUM_THREADS = "1", MKL_NUM_THREADS = "1", OMP_NUM_THREADS = "1")
 if (requireNamespace("RhpcBLASctl", quietly = TRUE)) RhpcBLASctl::blas_set_num_threads(1)
@@ -67,7 +67,7 @@ for (rep_i in seq_along(mask_seeds)) {
 
   rep_tag <- sprintf("rep%02d", rep_i)
 
-  # Per-rep output dirs (match your weekly style)
+  # Per-rep output dirs (same layout as weekly)
   out_dir_rep <- file.path(base_dir, paste0("inla_full_CV_monthly_", rep_tag))
   mask_dir_rep <- file.path(base_dir, "masks", paste0("monthly_", rep_tag))
   dir.create(out_dir_rep, recursive = TRUE, showWarnings = FALSE)

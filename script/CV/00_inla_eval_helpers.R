@@ -680,7 +680,7 @@ check_inla_data_fit_alignment <- function(data, out_dir, n_spotcheck = 5) {
     )
   }
 
-  cat("✅ Alignment check passed: all ", nrow(res), " meta files match data$row_id.\n")
+  cat("Alignment check passed: all ", nrow(res), " meta files match data$row_id.\n")
 
   # 3) optional spot-check: print a few matched rows from a random meta file
   if (n_spotcheck > 0) {

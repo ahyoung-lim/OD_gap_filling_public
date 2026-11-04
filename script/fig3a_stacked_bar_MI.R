@@ -6,8 +6,8 @@
 #     in script/03c_mi_datasets.R)
 #   - the HEADLINE numbers printed to the console (global/period growth, fold,
 #     global total) are read from the pooled MI result files (growth_pooled.csv
-#     for growth and fold, aggregate_totals_MI.csv) — the files the manuscript's numbers
-#     come from — so the figure/caption text matches the cited values; the
+#     for growth and fold, aggregate_totals_MI.csv), the files the reported numbers
+#     come from, so the figure and caption text match the reported values; the
 #     data-side computation is printed next to them as a cross-check.
 #   - the panel SUBTITLES (regional summed-series growth, 95% CI) are the pooled
 #     MI estimates (region_total_growth_pct in growth_pooled.csv, Rubin's rules),
@@ -29,7 +29,7 @@ library(tidyr)
 
 df <- read.csv(file.path(getwd(), "runs/mi_full/mi50/opendengue_gap_filled_MI.csv"))
 
-# ---- headline numbers: manuscript-cited files + data-side cross-check --------
+# ---- headline numbers: pooled result files + data-side cross-check -----------
 agg <- read.csv("runs/mi_full/descriptive_summary/aggregate_totals_MI.csv")
 growth <- read.csv("runs/mi_full/growth/growth_pooled.csv")
 fold <- growth %>% filter(metric == "fold_increase")

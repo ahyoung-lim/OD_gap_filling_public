@@ -47,7 +47,7 @@ inla_w_shared_formula <- y ~ 1 +
       prec = list(prior = "pc.prec", param = c(0.3, 0.01))
     )
   ) +
-  # Year effect and country intercept if you still want them
+  # Year effect and country intercept (optional)
   f(yearx,
     model = "ar1", replicate = countryx, constr = TRUE,
     hyper = list(
@@ -159,7 +159,7 @@ inla_m_shared_formula <-
       prec = list(prior = "pc.prec", param = c(1, 0.01))
     )
   ) +
-  # country intercepts (can also shrink a bit if you wish)
+  # country intercepts (can also shrink a bit)
   f(countryx,
     model = "iid", constr = TRUE,
     hyper = list(prec = list(prior = "pc.prec", param = c(0.5, 0.01)))
@@ -261,10 +261,10 @@ ctrl_fam <- list(
 # run_job_inla <- function(model, mask_type, fold, seed = 20250811) {
 #   start <- Sys.time()
 #
-#   # DO NOT set num.threads here anymore (we set it globally above)
-#   # INLA::inla.setOption(num.threads = "1:1")  # <- removed
+#   # num.threads is set globally above
+#   # INLA::inla.setOption(num.threads = "1:1")
 #
-#   set.seed(seed) # or set once outside if you prefer
+#   set.seed(seed) # or set once outside
 #
 #   mask <- masks[[mask_type]]
 #   formula <- formulas[[model]]

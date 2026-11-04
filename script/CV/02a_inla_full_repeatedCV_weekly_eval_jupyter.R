@@ -81,8 +81,7 @@ for (rep_i in seq_along(mask_seeds)) {
   cat("====================\n")
 
   # ==========================================================
-  # BUILD MASKS (weekly) — this is your existing mask logic,
-  # but saving into mask_dir_rep so each repetition is separate
+  # BUILD MASKS (weekly), saving into mask_dir_rep so each repetition is separate
   # ==========================================================
 
   # ---- interpolation (balanced) ----

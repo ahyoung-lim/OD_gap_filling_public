@@ -69,7 +69,7 @@ folds <- 1:n_folds
 # 3 repetitions
 mask_seeds <- c(123, 456, 789)
 
-# Keep these aligned with your other scripts
+# Keep these aligned with the other CV scripts
 run_seed_base <- 20250811
 crps_seed_base <- 123
 
