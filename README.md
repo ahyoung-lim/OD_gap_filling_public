@@ -11,6 +11,29 @@ This repository provides:
 3. **Cross-validation** — repeated CV evaluation of the INLA models against a Dirichlet-multinomial benchmark fitted in PyMC
 4. **Downstream analyses** — consistency checks against WHO data, regional trend analysis, and wavelet synchrony analysis
 
+## Gap-filled monthly national dengue cases
+
+The gap-filled monthly national dengue cases are in this repository:
+
+**[`runs/mi_full/mi50/opendengue_gap_filled_MI.csv`](https://github.com/ahyoung-lim/OD_gap_filling_public/blob/main/runs/mi_full/mi50/opendengue_gap_filled_MI.csv)**
+
+Monthly national dengue cases for 143 countries, 1990-2024 (60,060 rows).
+
+| Column | Description |
+|---|---|
+| `adm_0_name`, `ISO_A0` | Country name and ISO3 code |
+| `Year`, `month`, `time_seq` | Year, month (1-12), and month index from January 1990 |
+| `pop_est` | Population estimate |
+| `lat_band`, `od_region` | Latitude band and region |
+| `dengue_total_scaled` | Monthly cases (point estimate, mean over the posterior draws of the 50 imputation runs; the months of a country-year sum to its annual total) |
+| `dengue_lwr_scaled`, `dengue_upr_scaled` | 95% interval (2.5th and 97.5th percentiles of the draws) |
+| `imputed_weekly`, `imputed_monthly` | Month filled by the weekly or the monthly model |
+| `disaggregated_yearly` | Month distributed from an annual total (no sub-annual data) |
+
+Annual totals with intervals are in `runs/mi_full/descriptive_summary/`:
+`country_year_totals_MI.csv` (per country-year) and `aggregate_totals_MI.csv`
+(global and regional).
+
 ## Repository structure
 
 ```
@@ -36,8 +59,7 @@ This repository provides:
 │   ├── sens03_mi_wavelet_excl_disaggregation.R  # Sensitivity 3: wavelet trends excluding disaggregated months
 │   ├── fig1–fig4, sfig*.R                  # Figure scripts
 │   ├── fig_source_data_xlsx.R              # Source data workbooks for the main-text figures
-│   ├── CV/                                 # Cross-validation scripts (R + Python)
-│   └── arx/                                # Archived scripts (single-run pipeline, earlier wavelet analyses)
+│   └── CV/                                 # Cross-validation scripts (R + Python)
 ├── functions/                              # Reusable helper functions
 ├── data/
 │   ├── raw_data/                           # External data (WHO, IHME)
@@ -46,9 +68,9 @@ This repository provides:
 │   ├── model_input/                        # Model-ready datasets
 │   └── sensitivity/sens01_scaling_sensitivity/   # Model inputs per scaling cutoff
 ├── runs/                                   # Model outputs (only the pooled results and released datasets are tracked)
-│   ├── mi_full/                            # Production MI run: mi50/ (fits, draws, released file), descriptive_summary/, growth/, wavelet/
-│   ├── sensitivity/                        # sens01 runs per cutoff, sens03 wavelet cache
-│   └── CV/                                 # Cross-validation fits and metrics
+│   ├── mi_full/                            # Production MI run: mi50/ (released dataset, pooled cells, run 1 stage tables), descriptive_summary/, growth/, wavelet/
+│   ├── sensitivity/                        # sens01 released datasets and summaries per cutoff
+│   └── CV/                                 # Cross-validation gap masks (inputs of the CV scripts)
 └── output/
     ├── figures/, tables/                   # Main figures and tables
     ├── source_data/                        # Per-figure source data (CSV per panel, one xlsx per figure)
@@ -80,15 +102,15 @@ External inputs are read from two folders whose locations are set at the top of
 `OD_RELEASE_DIR` and `OD_DEV_DIR`). All paths in the scripts are relative to the
 repository root; run the scripts from there.
 
+Only the OpenDengue temporal extract is downloaded separately. All other input data needed from `01b` onwards are included in this repository. The internal filing databases read by `01a` are not included (see the table).
+
 | Input | Default location | How to obtain | Read by |
 |---|---|---|---|
 | OpenDengue temporal extract (`Temporal_extract_V1_3_1.csv`) | `data/opendengue_release/` | The OpenDengue temporal extract V1.3.1 used in this analysis. Download `Temporal_extract_V1_3_1.zip` from figshare (https://doi.org/10.6084/m9.figshare.24259573.v5) and unzip it into this folder. | `01a`, `01b` |
 | OpenDengue-Dev filing database (`archive/filingDB_allV_*.xlsx`) | `data/opendengue_dev/` | Internal, not distributable. Used only by `01a` to fill source metadata of the ad hoc records and to check record identifiers against the previous release. The outputs of `01a` (`data/processed_data/ad_hoc_*.csv`) are included, so `01a` does not need to be rerun. | `01a` |
 | WHO data | `data/raw_data/` | Included in the repository | `04a` |
-| IHME GBD 2021 dengue estimates (`IHME-GBD_2021_DATA.csv`) and the compiled ad hoc surveillance data | `data/ad_hoc/` | Included in the repository | `01a`, `01c`, `03b` |
-
-Other sources: UN World Population Prospects (population denominators), IHME
-Global Burden of Disease 2021 (annual-total calibration).
+| IHME GBD 2021 dengue estimates (`IHME-GBD_2021_DATA.csv`) and the compiled ad hoc surveillance data | `data/ad_hoc/` | Included in the repository, except the ad hoc filing database (`ad_hoc_filingDB_cleaned.xlsx`), which is internal. It is read only by `01a` to fill source metadata. The outputs of `01a` (`data/processed_data/ad_hoc_*.csv`) are included, so `01a` does not need to be rerun. | `01a`, `01c`, `03b` |
+| UN World Population Prospects (`un_world_pop_prospects.csv`) | `data/` | Included in the repository | `01d`, `03c` (via `functions/fn_load_map_shp.R`) |
 
 ## Citation
 
@@ -96,4 +118,4 @@ Global Burden of Disease 2021 (annual-total calibration).
 
 ## License
 
-[To be specified]
+MIT. See [LICENSE](LICENSE).
