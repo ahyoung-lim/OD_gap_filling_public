@@ -19,6 +19,8 @@ The gap-filled monthly national dengue cases are in this repository:
 
 Monthly national dengue cases for 143 countries, 1990-2024 (60,060 rows).
 
+You can also explore and download the data at https://opendengue.org/gap_filled.html.
+
 | Column | Description |
 |---|---|
 | `adm_0_name`, `ISO_A0` | Country name and ISO3 code |
@@ -114,7 +116,9 @@ Only the OpenDengue temporal extract is downloaded separately. All other input d
 
 ## Citation
 
-[To be added upon publication]
+Lim A, Joshi K, Lakshminarayanan P, Susong KM, Clarke J, Poongavanan J, Quandelacy TM, Cousin E, Tegally H, Lim JT, Mosser JF, Johansson MA, Hay SI, Brady OJ. Rapid global growth and intensification of dengue since 1990. Nature; 2026. Available from: https://doi.org/10.1038/s41586-026-11419-1.
+
+Lim A, Joshi K, Lakshminarayanan P, Susong KM, Clarke J, Poongavanan J, Quandelacy TM, Cousin E, Tegally H, Lim JT, Mosser JF, Johansson MA, Hay SI, Brady OJ. Data and code for "Rapid global growth and intensification of dengue since 1990". Version [1.0.1]. Zenodo; 2026. Available from: https://doi.org/10.5281/zenodo.23973357.
 
 ## License
 
